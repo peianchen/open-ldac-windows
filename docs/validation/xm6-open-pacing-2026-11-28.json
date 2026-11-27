@@ -1,0 +1,1294 @@
+{
+  "source_commit": "54e6771855db5226602346615ec22f843a797b3e",
+  "source_artifact": {
+    "run_id": "46043387816",
+    "artifact_id": "15220323689",
+    "archive_sha256": "80f298ad9788b30b9d3f1cc02f4b1a3a8e5175e6cdf2b483a1cb4e170c0673b5",
+    "build_sha": "54e6771855db5226602346615ec22f843a797b3e",
+    "files": [
+      {
+        "sha256": "F07D611B154DB5B0351E7A3BB4697664CCE9C1045226C8CE58654DB882ECAE6C",
+        "bytes": 26112,
+        "name": "OpenLdacTransport.sys"
+      },
+      {
+        "sha256": "3FF16DB1A6DA009B04FC3D68538AA9C5365D90776A041B06369A81027A2B9A84",
+        "bytes": 1326,
+        "name": "OpenLdacTransport.inf"
+      },
+      {
+        "sha256": "AB7491370E9D66F727016641425D9D252B77830E48674208808133517EE711FF",
+        "bytes": 1458,
+        "name": "OpenLdacTransport.cat"
+      }
+    ]
+  },
+  "guest_owned_pipe_selftest": {
+    "kind": "real_windows_owned_pipe_native_io_tests",
+    "checks": 1581,
+    "real_bluetooth_tested": false,
+    "headset_audio_tested": false,
+    "high_resolution_timer_observed": true,
+    "timer_fallback_observed": false,
+    "high_resolution_timer_error": 0
+  },
+  "cases": [
+    {
+      "case": "EnduranceHQ",
+      "started_utc": "2026-11-27T17:44:32.7386073Z",
+      "finished_utc": "2026-11-27T17:44:45.7759589Z",
+      "source_duration_seconds": 600,
+      "initial_requested_kbps": 990,
+      "elapsed_seconds": 3.6371765999999996,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 1,
+      "campaign_sha256": "ae60074ef0e5678a78a9243dcacd0548be44d425f92ba1b2bdb0cf3eafc0b81c",
+      "controller_report_complete": true,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "bf3cad27336ade4e2510fd4d922a01796951a1e52b5ceb739cb3155b599052c4",
+      "playback": {
+        "result": -2,
+        "stage": 1,
+        "win32_error": 31,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 0,
+        "requested_kbps": 990,
+        "source_frames": 0,
+        "media_packets": 0,
+        "media_bytes": 0,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 0,
+        "pacing_deadline_misses": 0,
+        "last_pacing_miss_offset": 0,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 0,
+        "max_media_write_us": 0,
+        "last_timeout_source": "none",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 0,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 0,
+          "after_timer_wake": false,
+          "lateness_us": 0,
+          "first_check_to_miss_us": 0,
+          "previous_packet_valid": false,
+          "previous_offset": 0,
+          "previous_lateness_us": 0,
+          "release_to_write_us": 0,
+          "write_us": 0,
+          "completion_to_first_check_us": 0
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 1,
+          "open_completions": 1,
+          "open_failures": 1
+        },
+        "win32_error": 31,
+        "media_packets": 0,
+        "lower_ntstatus": "0xC0000001",
+        "negative_response": null,
+        "attribution": "single_failed_open_in_window"
+      },
+      "source": {
+        "format": "pcm16",
+        "sample_rate": 48000,
+        "channels": 2,
+        "source_frames": 28800000,
+        "data_bytes": 115200000
+      },
+      "source_sha256": "B7AC8D064ED97A04A854F16C1DFEE085A48FE03DD897782178FFC9381EE7D217",
+      "nominal_rate_hz": 48000,
+      "source_type": "generated_stereo_signal",
+      "phase": "original_guest_pair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422",
+      "target_authentication_events_16": [
+        {
+          "provider": "BTHUSB",
+          "id": 16,
+          "relative_seconds": 9.612
+        }
+      ]
+    },
+    {
+      "case": "EnduranceHQ",
+      "started_utc": "2026-11-27T17:45:08.6531450Z",
+      "finished_utc": "2026-11-27T17:45:11.1514130Z",
+      "source_duration_seconds": 600,
+      "initial_requested_kbps": 990,
+      "elapsed_seconds": 0.8222872,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 1,
+      "campaign_sha256": "95dcbec09309cb2a8b0d24cc2c536d514c6adecb1aeab6fed3855d20b698a854",
+      "controller_report_complete": true,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "bf3cad27336ade4e2510fd4d922a01796951a1e52b5ceb739cb3155b599052c4",
+      "playback": {
+        "result": -2,
+        "stage": 1,
+        "win32_error": 31,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 0,
+        "requested_kbps": 990,
+        "source_frames": 0,
+        "media_packets": 0,
+        "media_bytes": 0,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 0,
+        "pacing_deadline_misses": 0,
+        "last_pacing_miss_offset": 0,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 0,
+        "max_media_write_us": 0,
+        "last_timeout_source": "none",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 0,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 0,
+          "after_timer_wake": false,
+          "lateness_us": 0,
+          "first_check_to_miss_us": 0,
+          "previous_packet_valid": false,
+          "previous_offset": 0,
+          "previous_lateness_us": 0,
+          "release_to_write_us": 0,
+          "write_us": 0,
+          "completion_to_first_check_us": 0
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 1,
+          "open_completions": 1,
+          "open_failures": 1
+        },
+        "win32_error": 31,
+        "media_packets": 0,
+        "lower_ntstatus": "0xC0000001",
+        "negative_response": null,
+        "attribution": "single_failed_open_in_window"
+      },
+      "source": {
+        "format": "pcm16",
+        "sample_rate": 48000,
+        "channels": 2,
+        "source_frames": 28800000,
+        "data_bytes": 115200000
+      },
+      "source_sha256": "B7AC8D064ED97A04A854F16C1DFEE085A48FE03DD897782178FFC9381EE7D217",
+      "nominal_rate_hz": 48000,
+      "source_type": "generated_stereo_signal",
+      "phase": "original_guest_pair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422",
+      "target_authentication_events_16": [
+        {
+          "provider": "BTHUSB",
+          "id": 16,
+          "relative_seconds": 1.894
+        }
+      ]
+    },
+    {
+      "case": "EnduranceHQ",
+      "started_utc": "2026-11-27T17:46:38.4453869Z",
+      "finished_utc": "2026-11-27T17:46:39.6117586Z",
+      "source_duration_seconds": 600,
+      "initial_requested_kbps": 990,
+      "elapsed_seconds": 0.5205385,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 1,
+      "campaign_sha256": "91dfaa00303bc48b2b02ca61252089af9287b40ee8e486cba15d665a600de436",
+      "controller_report_complete": true,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "bf3cad27336ade4e2510fd4d922a01796951a1e52b5ceb739cb3155b599052c4",
+      "playback": {
+        "result": -2,
+        "stage": 1,
+        "win32_error": 31,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 0,
+        "requested_kbps": 990,
+        "source_frames": 0,
+        "media_packets": 0,
+        "media_bytes": 0,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 0,
+        "pacing_deadline_misses": 0,
+        "last_pacing_miss_offset": 0,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 0,
+        "max_media_write_us": 0,
+        "last_timeout_source": "none",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 0,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 0,
+          "after_timer_wake": false,
+          "lateness_us": 0,
+          "first_check_to_miss_us": 0,
+          "previous_packet_valid": false,
+          "previous_offset": 0,
+          "previous_lateness_us": 0,
+          "release_to_write_us": 0,
+          "write_us": 0,
+          "completion_to_first_check_us": 0
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 1,
+          "open_completions": 1,
+          "open_failures": 1
+        },
+        "win32_error": 31,
+        "media_packets": 0,
+        "lower_ntstatus": "0xC0000001",
+        "negative_response": null,
+        "attribution": "single_failed_open_in_window"
+      },
+      "source": {
+        "format": "pcm16",
+        "sample_rate": 48000,
+        "channels": 2,
+        "source_frames": 28800000,
+        "data_bytes": 115200000
+      },
+      "source_sha256": "B7AC8D064ED97A04A854F16C1DFEE085A48FE03DD897782178FFC9381EE7D217",
+      "nominal_rate_hz": 48000,
+      "source_type": "generated_stereo_signal",
+      "phase": "original_guest_pair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422",
+      "target_authentication_events_16": [
+        {
+          "provider": "BTHUSB",
+          "id": 16,
+          "relative_seconds": 0.723
+        }
+      ]
+    },
+    {
+      "case": "EnduranceHQ",
+      "started_utc": "2026-11-27T17:59:56.3338791Z",
+      "finished_utc": "2026-11-27T18:00:14.2749229Z",
+      "source_duration_seconds": 600,
+      "initial_requested_kbps": 990,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 1,
+      "campaign_sha256": "9b69b9fad3316e7d746256605207ac220a244e46bc14078cb5d71c83596393a9",
+      "controller_report_complete": false,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "c3bc9de77a940cf22da92ae40620d4a77bcc755a94299cd4ba0f0efdb02ee21b",
+      "playback": {
+        "result": -2,
+        "stage": 7,
+        "win32_error": 1460,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 990,
+        "requested_kbps": 990,
+        "source_frames": 16128,
+        "media_packets": 62,
+        "media_bytes": 41726,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 149740,
+        "pacing_deadline_misses": 1,
+        "last_pacing_miss_offset": 15872,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 62,
+        "max_media_write_us": 3043,
+        "last_timeout_source": "pacing_lateness",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 1,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 48000,
+          "after_timer_wake": true,
+          "lateness_us": 149740,
+          "first_check_to_miss_us": 152048,
+          "previous_packet_valid": true,
+          "previous_offset": 15616,
+          "previous_lateness_us": 2139,
+          "release_to_write_us": 6,
+          "write_us": 846,
+          "completion_to_first_check_us": 33
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 2,
+          "open_completions": 2,
+          "open_failures": 0
+        },
+        "win32_error": 1460,
+        "media_packets": 62,
+        "lower_ntstatus": null,
+        "negative_response": null,
+        "attribution": "no_unique_failed_open"
+      },
+      "source": {
+        "format": "pcm16",
+        "sample_rate": 48000,
+        "channels": 2,
+        "source_frames": 28800000,
+        "data_bytes": 115200000
+      },
+      "source_sha256": "B7AC8D064ED97A04A854F16C1DFEE085A48FE03DD897782178FFC9381EE7D217",
+      "nominal_rate_hz": 48000,
+      "source_type": "generated_stereo_signal",
+      "phase": "after_repair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422"
+    },
+    {
+      "case": "EnduranceHQ",
+      "started_utc": "2026-11-27T18:00:50.3786788Z",
+      "finished_utc": "2026-11-27T18:01:09.3500082Z",
+      "source_duration_seconds": 600,
+      "initial_requested_kbps": 990,
+      "elapsed_seconds": 2.1353581,
+      "process_cpu_seconds": 0.09375,
+      "process_peak_working_set_bytes": 7958528,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 6,
+      "campaign_sha256": "a33e2a16e24804a4a4a78d67d0719bc72e1446d722034bc8af850daa013be434",
+      "controller_report_complete": true,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "7762bd0f69d149ee3f844acd0f2ffd92d91d6d04b0cc98fc909094990c3ed9df",
+      "playback": {
+        "result": -2,
+        "stage": 7,
+        "win32_error": 1460,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 990,
+        "requested_kbps": 990,
+        "source_frames": 19456,
+        "media_packets": 75,
+        "media_bytes": 50475,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 46937,
+        "pacing_deadline_misses": 1,
+        "last_pacing_miss_offset": 19200,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 75,
+        "max_media_write_us": 2477,
+        "last_timeout_source": "pacing_lateness",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 1,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 48000,
+          "after_timer_wake": true,
+          "lateness_us": 46937,
+          "first_check_to_miss_us": 51068,
+          "previous_packet_valid": true,
+          "previous_offset": 18944,
+          "previous_lateness_us": 300,
+          "release_to_write_us": 1,
+          "write_us": 812,
+          "completion_to_first_check_us": 87
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 2,
+          "open_completions": 2,
+          "open_failures": 0
+        },
+        "win32_error": 1460,
+        "media_packets": 75,
+        "lower_ntstatus": null,
+        "negative_response": null,
+        "attribution": "no_unique_failed_open"
+      },
+      "source": {
+        "format": "pcm16",
+        "sample_rate": 48000,
+        "channels": 2,
+        "source_frames": 28800000,
+        "data_bytes": 115200000
+      },
+      "source_sha256": "B7AC8D064ED97A04A854F16C1DFEE085A48FE03DD897782178FFC9381EE7D217",
+      "nominal_rate_hz": 48000,
+      "source_type": "generated_stereo_signal",
+      "phase": "after_repair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422"
+    },
+    {
+      "case": "Reconnect",
+      "started_utc": "2026-11-27T18:01:32.0800755Z",
+      "finished_utc": "2026-11-27T18:01:53.5896470Z",
+      "source_duration_seconds": 90,
+      "initial_requested_kbps": 660,
+      "elapsed_seconds": 22.932316999999998,
+      "process_cpu_seconds": 0.828125,
+      "process_peak_working_set_bytes": 8052736,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 1,
+      "campaign_sha256": "e390777a95df4e9a3b0e9b1792c6a4662dc9fad3d43c6e73257e1629bfb785a2",
+      "controller_report_complete": true,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "bc70dbc9bafa8cfe5260cabc679bb86b63203dfae65542ed330475accbc0c9cc",
+      "playback": {
+        "result": -2,
+        "stage": 7,
+        "win32_error": 1460,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 660,
+        "requested_kbps": 660,
+        "source_frames": 1022208,
+        "media_packets": 2661,
+        "media_bytes": 1790853,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 43920,
+        "pacing_deadline_misses": 1,
+        "last_pacing_miss_offset": 1021824,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 2661,
+        "max_media_write_us": 7979,
+        "last_timeout_source": "pacing_lateness",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 1,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 48000,
+          "after_timer_wake": true,
+          "lateness_us": 43920,
+          "first_check_to_miss_us": 48975,
+          "previous_packet_valid": true,
+          "previous_offset": 1021440,
+          "previous_lateness_us": 1467,
+          "release_to_write_us": 3,
+          "write_us": 1268,
+          "completion_to_first_check_us": 206
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 2,
+          "open_completions": 2,
+          "open_failures": 0
+        },
+        "win32_error": 1460,
+        "media_packets": 2661,
+        "lower_ntstatus": null,
+        "negative_response": null,
+        "attribution": "no_unique_failed_open"
+      },
+      "source": {
+        "format": "pcm16",
+        "sample_rate": 48000,
+        "channels": 2,
+        "source_frames": 4320000,
+        "data_bytes": 17280000
+      },
+      "source_sha256": "95C9A5E051BCE28B5AF56FE012CBA7FAB563364438C33CAC549BA3EDAEC9CE58",
+      "nominal_rate_hz": 48000,
+      "source_type": "generated_stereo_signal",
+      "phase": "after_repair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422"
+    },
+    {
+      "case": "Short660",
+      "started_utc": "2026-11-27T18:03:23.0828261Z",
+      "finished_utc": "2026-11-27T18:03:49.4434693Z",
+      "source_duration_seconds": 30,
+      "initial_requested_kbps": 660,
+      "elapsed_seconds": 17.8104822,
+      "process_cpu_seconds": 1.09375,
+      "process_peak_working_set_bytes": 8052736,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 9,
+      "campaign_sha256": "ea3727ec8ca432cafc49ccc547dc7c778df54d4cd6ab4c1af992c599b7696389",
+      "controller_report_complete": true,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "aecd61d33a14c9f18cd22acd5997bc2468dc6470bf26f431c7c3fb3f2d57f291",
+      "playback": {
+        "result": -2,
+        "stage": 7,
+        "win32_error": 1460,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 660,
+        "requested_kbps": 660,
+        "source_frames": 810624,
+        "media_packets": 2110,
+        "media_bytes": 1420030,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 44475,
+        "pacing_deadline_misses": 1,
+        "last_pacing_miss_offset": 810240,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 2110,
+        "max_media_write_us": 5660,
+        "last_timeout_source": "pacing_lateness",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 1,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 48000,
+          "after_timer_wake": true,
+          "lateness_us": 44475,
+          "first_check_to_miss_us": 50573,
+          "previous_packet_valid": true,
+          "previous_offset": 809856,
+          "previous_lateness_us": 635,
+          "release_to_write_us": 2,
+          "write_us": 1211,
+          "completion_to_first_check_us": 52
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 2,
+          "open_completions": 2,
+          "open_failures": 0
+        },
+        "win32_error": 1460,
+        "media_packets": 2110,
+        "lower_ntstatus": null,
+        "negative_response": null,
+        "attribution": "no_unique_failed_open"
+      },
+      "source": {
+        "format": "pcm16",
+        "sample_rate": 48000,
+        "channels": 2,
+        "source_frames": 1440000,
+        "data_bytes": 5760000
+      },
+      "source_sha256": "CAB6657AB3DBE47790C8C1667BAFF31D6924BE64DDAE8D2986E135894BCF9171",
+      "nominal_rate_hz": 48000,
+      "source_type": "generated_stereo_signal",
+      "phase": "after_repair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422"
+    },
+    {
+      "case": "Switch990",
+      "started_utc": "2026-11-27T18:04:05.9141724Z",
+      "finished_utc": "2026-11-27T18:04:13.3055504Z",
+      "source_duration_seconds": 60,
+      "initial_requested_kbps": 330,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 4,
+      "campaign_sha256": "23ba4c95a04cf508b074f4058d5b5846d601cfc5f84275ea07485d7c02d166c5",
+      "controller_report_complete": false,
+      "manual_control": {
+        "requested_control": 128,
+        "control_at_seconds": 2,
+        "controls": []
+      },
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "ff2293957d3dd02c9fdd2a42180b72f3c9fe16867435cbeaa50f6aac3fc08d35",
+      "playback": {
+        "result": -2,
+        "stage": 7,
+        "win32_error": 1460,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 330,
+        "requested_kbps": 330,
+        "source_frames": 60672,
+        "media_packets": 78,
+        "media_bytes": 52494,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 44738,
+        "pacing_deadline_misses": 1,
+        "last_pacing_miss_offset": 59904,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 78,
+        "max_media_write_us": 31541,
+        "last_timeout_source": "pacing_lateness",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 1,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 48000,
+          "after_timer_wake": true,
+          "lateness_us": 44738,
+          "first_check_to_miss_us": 54205,
+          "previous_packet_valid": true,
+          "previous_offset": 59136,
+          "previous_lateness_us": 4929,
+          "release_to_write_us": 2,
+          "write_us": 1470,
+          "completion_to_first_check_us": 130
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 2,
+          "open_completions": 2,
+          "open_failures": 0
+        },
+        "win32_error": 1460,
+        "media_packets": 78,
+        "lower_ntstatus": null,
+        "negative_response": null,
+        "attribution": "no_unique_failed_open"
+      },
+      "source": {
+        "format": "pcm16",
+        "sample_rate": 48000,
+        "channels": 2,
+        "source_frames": 2880000,
+        "data_bytes": 11520000
+      },
+      "source_sha256": "AD8AB8B74E2B0CBF2A76D0B585B26B0DB2FD2C9C5D2FC9E7672C8CCEA239F500",
+      "nominal_rate_hz": 48000,
+      "source_type": "generated_stereo_signal",
+      "phase": "after_repair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422"
+    },
+    {
+      "case": "MusicHQ",
+      "started_utc": "2026-11-27T18:23:41.7075191Z",
+      "finished_utc": "2026-11-27T18:23:50.6458901Z",
+      "source_duration_seconds": 30,
+      "initial_requested_kbps": 990,
+      "service_deleted": false,
+      "timed_out": false,
+      "resource_retirement_checks": 1,
+      "campaign_sha256": "76820c3595035985b0e9e12c7f5345cb41fb506a35514c1bbefbcec5bf59e559",
+      "controller_report_complete": false,
+      "manual_control": null,
+      "player_report_sha256": null,
+      "playback": {},
+      "timing": {},
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "result_available": false,
+      "source_sha256": null,
+      "nominal_rate_hz": null,
+      "source_type": "licensed_music_excerpt",
+      "phase": "after_repair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422"
+    },
+    {
+      "case": "MusicHQ",
+      "started_utc": "2026-11-27T18:24:31.2022339Z",
+      "finished_utc": "2026-11-27T18:25:06.3844802Z",
+      "source_duration_seconds": 30,
+      "initial_requested_kbps": 990,
+      "elapsed_seconds": 20.330404899999998,
+      "process_cpu_seconds": 1.71875,
+      "process_peak_working_set_bytes": 7999488,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 1,
+      "campaign_sha256": "0f9bf06154406392bd0c9dd30a6c4080b346d25f10bce1850ace05c2c0efe549",
+      "controller_report_complete": true,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "ad37f368b76bf04afead4e3db0821b4c6bcd9670256ffa30c8754bf69df094e6",
+      "playback": {
+        "result": -2,
+        "stage": 7,
+        "win32_error": 1460,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 990,
+        "requested_kbps": 990,
+        "source_frames": 1816064,
+        "media_packets": 3546,
+        "media_bytes": 2386458,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 327298,
+        "pacing_deadline_misses": 1,
+        "last_pacing_miss_offset": 1815552,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 3546,
+        "max_media_write_us": 7017,
+        "last_timeout_source": "pacing_lateness",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 1,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 96000,
+          "after_timer_wake": true,
+          "lateness_us": 327298,
+          "first_check_to_miss_us": 330651,
+          "previous_packet_valid": true,
+          "previous_offset": 1815040,
+          "previous_lateness_us": 1004,
+          "release_to_write_us": 2,
+          "write_us": 868,
+          "completion_to_first_check_us": 105
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 2,
+          "open_completions": 2,
+          "open_failures": 0
+        },
+        "win32_error": 1460,
+        "media_packets": 3546,
+        "lower_ntstatus": null,
+        "negative_response": null,
+        "attribution": "no_unique_failed_open"
+      },
+      "source": {
+        "format": "pcm24",
+        "sample_rate": 96000,
+        "channels": 2,
+        "source_frames": 2880000,
+        "data_bytes": 17280000
+      },
+      "source_sha256": "726CF56B730E4315D696C6CEA9A0727ADFD913C569B6673008B61BB24203D431",
+      "nominal_rate_hz": 96000,
+      "source_type": "licensed_music_excerpt",
+      "phase": "after_repair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422"
+    },
+    {
+      "case": "MusicHQ",
+      "started_utc": "2026-11-27T18:26:22.5375750Z",
+      "finished_utc": "2026-11-27T18:26:33.3879313Z",
+      "source_duration_seconds": 30,
+      "initial_requested_kbps": 990,
+      "elapsed_seconds": 5.338008599999999,
+      "process_cpu_seconds": 0.328125,
+      "process_peak_working_set_bytes": 8003584,
+      "service_deleted": true,
+      "timed_out": false,
+      "resource_retirement_checks": 1,
+      "campaign_sha256": "69b6e25a4e67178fca578d3a5b34ba6dacfc36e9033cd57a126abc04462414b0",
+      "controller_report_complete": true,
+      "manual_control": null,
+      "scm_controls_accepted": {
+        "hq_controls": 0,
+        "sq_controls": 0,
+        "mq_controls": 0,
+        "stop_controls": 0
+      },
+      "player_report_sha256": "265e433c4aaf6b90bde703f7af666e73691f2b52aef6967341afe0eeb7db3482",
+      "playback": {
+        "result": -2,
+        "stage": 7,
+        "win32_error": 1460,
+        "encoder_error": 0,
+        "protocol_error": 0,
+        "actual_kbps": 990,
+        "requested_kbps": 990,
+        "source_frames": 429568,
+        "media_packets": 838,
+        "media_bytes": 563974,
+        "bitrate_changes": 0,
+        "attempts": 1,
+        "restarts": 0,
+        "retry_exhausted": false,
+        "restart_policy": "whole_source",
+        "counters_scope": "last_attempt",
+        "peer_commands": 0,
+        "peer_suspends": 0,
+        "peer_resumes": 0,
+        "battery_downgrade": false
+      },
+      "timing": {
+        "pacing_limit_us": 40000,
+        "peak_pacing_lateness_us": 178381,
+        "pacing_deadline_misses": 1,
+        "last_pacing_miss_offset": 429056,
+        "io_wait_timeouts": 0,
+        "io_completion_timeout_errors": 0,
+        "media_write_calls": 838,
+        "max_media_write_us": 4302,
+        "last_timeout_source": "pacing_lateness",
+        "high_resolution_timer": true,
+        "timer_fallback_used": false,
+        "pacing_misses_after_timer_wake": 1,
+        "pacing_misses_before_timer_wait": 0,
+        "last_miss": {
+          "sample_rate": 96000,
+          "after_timer_wake": true,
+          "lateness_us": 178381,
+          "first_check_to_miss_us": 182164,
+          "previous_packet_valid": true,
+          "previous_offset": 428544,
+          "previous_lateness_us": 661,
+          "release_to_write_us": 0,
+          "write_us": 823,
+          "completion_to_first_check_us": 64
+        }
+      },
+      "final_resources": {
+        "connections": 0,
+        "retained_connections": 0,
+        "in_flight": 0
+      },
+      "open_evidence": {
+        "open_event_deltas": {
+          "open_send_attempts": 2,
+          "open_completions": 2,
+          "open_failures": 0
+        },
+        "win32_error": 1460,
+        "media_packets": 838,
+        "lower_ntstatus": null,
+        "negative_response": null,
+        "attribution": "no_unique_failed_open"
+      },
+      "source": {
+        "format": "pcm24",
+        "sample_rate": 96000,
+        "channels": 2,
+        "source_frames": 2880000,
+        "data_bytes": 17280000
+      },
+      "source_sha256": "726CF56B730E4315D696C6CEA9A0727ADFD913C569B6673008B61BB24203D431",
+      "nominal_rate_hz": 96000,
+      "source_type": "licensed_music_excerpt",
+      "phase": "after_repair",
+      "player_sha256": "150D43FC8082B81726D6425970ACB30AE47C76D10680DBF22FE997420B67EC1B",
+      "loaded_sys_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422"
+    }
+  ],
+  "report_analysis_commit": "b8124565d5de53a9cf9cbd11ec520eda90ee6708",
+  "ci_runs": {
+    "native": 46043387816,
+    "offline": 46043387832,
+    "kernel_lab_build": 46043387900,
+    "offline_report_analysis": 46044006224
+  },
+  "scope": {
+    "reference_signal_rate_hz": 48000,
+    "reference_signal": "generated stereo PCM16",
+    "headset": "WH-1000XM6",
+    "radio": "built-in MediaTek through VirtualBox",
+    "power_context": "Online",
+    "power_watts": null,
+    "battery_life_hours": null,
+    "music_file_tested": true,
+    "default_policy": "quality first, manual bitrate, no battery-triggered downgrade"
+  },
+  "original_guest_discovery": {
+    "before-hq": {
+      "status": "records_found",
+      "error": 0,
+      "record_count": 1,
+      "blob_bytes": 67,
+      "enumeration_complete": true
+    },
+    "after-idle-cycle": {
+      "status": "records_found",
+      "error": 0,
+      "record_count": 1,
+      "blob_bytes": 67,
+      "enumeration_complete": true
+    }
+  },
+  "vm_only_signing": {
+    "build_sha": "54e6771855db5226602346615ec22f843a797b3e",
+    "unsigned_sha256": "F07D611B154DB5B0351E7A3BB4697664CCE9C1045226C8CE58654DB882ECAE6C",
+    "signed_sha256": "E765844F33FAAEB780D60DD46F886C5D520A880E7745E8D99986825B60976422",
+    "inf_sha256": "52B8F98AE9D378F3763512C8A229739A9CC457611141F1B657ADD9E90AFDD4D0",
+    "catalog_sha256": "48FD319F56D6BC39792AA4AE4BB0279A73F0B47F36F7F751385ED9A3071802B9",
+    "sys_signature_verified": true,
+    "catalog_signature_verified": true
+  },
+  "original_guest_radio_return": {
+    "host_restored": true,
+    "resources_retired": true,
+    "detach_exit": 0
+  },
+  "music_source": {
+    "title": "Goldberg Variations, BWV 988: Aria",
+    "composer": "Johann Sebastian Bach",
+    "performer": "Kimiko Ishizaka, piano",
+    "project": "Open Goldberg Variations",
+    "recording_release_date": "2012-05-28",
+    "license": "CC0 1.0 Universal Public Domain Dedication",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit_page": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_01_Aria.flac",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Goldberg_Variations_BWV_988_01_Aria.flac",
+    "original": {
+      "format": "FLAC",
+      "rate_hz": 96000,
+      "bits_per_sample": 24,
+      "channels": 2,
+      "duration_seconds": 299.52,
+      "sha256": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "verified_commons_sha1": "d7714c9de3ac6f091741fb097a7981aeec63ec49"
+    },
+    "excerpt": {
+      "source_start_frame": 164792,
+      "duration_seconds": 30,
+      "rate_hz": 96000,
+      "bits_per_sample": 24,
+      "channels": 2,
+      "frames": 2880000,
+      "resampled": false,
+      "linear_gain": 0.20775574141037212,
+      "fade_in_ms": 15,
+      "fade_out_ms": 80,
+      "sample_peak_dbfs": -24.0,
+      "stereo_correlation": 0.3046010016921239,
+      "sha256": "726cf56b730e4315d696c6cea9a0727adfd913c569b6673008b61bb24203d431"
+    }
+  },
+  "user_reported_660_power_cycle": {
+    "heard_660": true,
+    "operator_turned_off_while_audible": true,
+    "operator_turned_back_on": true,
+    "precise_off_on_timestamps": "unavailable"
+  },
+  "original_guest_authentication_event_time_reference": "seconds after campaign started_utc (includes harness preflight)",
+  "quiet_trial_supervision": {
+    "condition": "60-second idle, no periodic sampling, requested 600-second 990 kbps source",
+    "controller": {
+      "controller_exit": 1,
+      "export_exit": 1
+    },
+    "host_bluetooth_bindings_recovered": true,
+    "audio_matched_to_worker": null,
+    "sender_result_available": false,
+    "actual_kbps": null,
+    "media_packets": null
+  },
+  "user_reported_during_quiet_trial_window": {
+    "case": "EnduranceHQ, 60-second guest idle before start, no periodic sampling",
+    "reported_during_run_local": "about 02:10 Asia/Taipei",
+    "requested_kbps": 990,
+    "source": "generated_stereo_signal",
+    "subjective_bilateral_audibility": true,
+    "perceived_interruptions_during_listened_interval": false,
+    "scope": "part of this trial before the final sender report",
+    "whole_run_listening_assessed": false
+  },
+  "original_guest_cleanup": {
+    "powered_off": true,
+    "guest_runtime_clean": true,
+    "original_usb_controllers": true,
+    "temporary_filters": 0,
+    "attached_usb_devices": 0
+  },
+  "repair_stock_snapshot": {
+    "old_snapshot_preserved": true,
+    "secure_boot": true,
+    "only_one_stock_sink": true,
+    "host_pairing_changed_by_tool": false
+  },
+  "repair_stock_pairing": {
+    "authentication_return": 0,
+    "callback_response": 0,
+    "method": 3,
+    "evidence_sha256": "2e3e78d9b7a561bb203779b8840e6219fad95bf8d86ec745b4033448d2d704da"
+  },
+  "sdp-repaired-stock-bond": {
+    "status": "records_found",
+    "error": 0,
+    "record_count": 1,
+    "blob_bytes": 67,
+    "enumeration_complete": true
+  },
+  "sdp-stock-reenumeration": {
+    "status": "records_found",
+    "error": 0,
+    "record_count": 1,
+    "blob_bytes": 67,
+    "enumeration_complete": true
+  },
+  "sdp-repaired-before-hq": {
+    "status": "records_found",
+    "error": 0,
+    "record_count": 1,
+    "blob_bytes": 67,
+    "enumeration_complete": true
+  },
+  "confirmed_music_listening": {
+    "case": "MusicHQ",
+    "recording": "Bach: Goldberg Variations BWV 988, Aria (Kimiko Ishizaka)",
+    "clip_sha256": "726cf56b730e4315d696c6cea9a0727adfd913c569b6673008b61bb24203d431",
+    "player_source_frames": 1816064,
+    "media_packets": 3546,
+    "listener_report": "The listener confirmed hearing the piano in both ears on the WH-1000XM6.",
+    "audible_duration_seconds": null,
+    "continuous_30s_confirmed": false,
+    "objective_quality_assessed": false
+  },
+  "final_guest_runtime": {
+    "secure_boot": true,
+    "project_system_driver_count": 0,
+    "project_service_count": 0,
+    "project_test_certificate_count": 0,
+    "project_driver_store_package_count": 0,
+    "bcd_test_or_debug_enabled": false,
+    "verifier_runtime_no_drivers": true,
+    "clean_passed": true
+  },
+  "final_radio_return": {
+    "host_restored": true,
+    "resources_retired": true,
+    "detach_exit": 0
+  },
+  "final_disposition": {
+    "powered_off": true,
+    "guest_runtime_clean": true,
+    "temporary_filters": 0,
+    "attached_usb_devices": 0
+  },
+  "retained_evidence": {
+    "new_clean_pairing_snapshot_diff_bytes": 7109345280,
+    "unexpected_stall_checkpoint_diff_disk_bytes": 4674551808,
+    "unexpected_stall_checkpoint_saved_memory_bytes": 2408337246,
+    "local_only": true
+  },
+  "player_build_cache_bytes_cleaned": 65144757,
+  "trial_count_including_quiet_trial_without_final_report": 12,
+  "duplicate_export_cleanup": {
+    "verified_duplicate_folders_removed": 34,
+    "bytes": 343638
+  }
+}

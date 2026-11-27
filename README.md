@@ -1,6 +1,8 @@
 # Open LDAC Windows
 
-Latest physical result: [XM6 manual bitrate, endurance and recovery investigation](docs/validation/XM6_SUSTAINED_2026-11-07.md). Three 60-second streams completed with early manual 990→660, 660→330 and 330→990 changes; the user heard both ears without noticing anomalies. The 600-second 990 kbps trial stopped after about 93.4 seconds of source at the unchanged 40 ms pacing guard. Power-off closed safely, but two explicit reopens failed; a fresh service query followed by a new 90-second 660 kbps stream succeeded. This is not automatic reconnect acceptance, measured fidelity or battery-life validation. No experimental host driver is installed.
+**November 28.** The listener heard Bach’s *Goldberg Variations* Aria in both ears on a WH-1000XM6 over the laptop’s built-in MediaTek radio. The isolated Windows VM played a 96 kHz stereo piano excerpt at 990 kbps. Two runs read 18.917 and 4.475 seconds of the 30-second source before the 40 ms timing guard stopped transmission. Ten-minute playback, automatic reconnect and battery endurance remain open. [XM6 test report](docs/validation/XM6_OPEN_PACING_2026-11-28.md)
+
+November 7 results — [XM6 manual bitrate, endurance and recovery investigation](docs/validation/XM6_SUSTAINED_2026-11-07.md). Three 60-second streams completed with early manual 990→660, 660→330 and 330→990 changes; the user heard both ears without noticing anomalies. The 600-second 990 kbps trial stopped after about 93.4 seconds of source at the unchanged 40 ms pacing guard. Power-off closed safely, but two explicit reopens failed; a fresh service query followed by a new 90-second 660 kbps stream succeeded. This is not automatic reconnect acceptance, measured fidelity or battery-life validation. No experimental host driver is installed.
 
 [繁體中文](README.zh-TW.md)
 
