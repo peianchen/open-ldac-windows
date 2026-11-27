@@ -18,6 +18,7 @@ typedef uint64_t ol_u64;
 #define OL_IOCTL_QUERY ((OL_DEVICE_TYPE << 16) | (1u << 14) | (0x800u << 2))
 #define OL_IOCTL_CONNECT ((OL_DEVICE_TYPE << 16) | (3u << 14) | (0x801u << 2))
 #define OL_IOCTL_DIAGNOSTICS ((OL_DEVICE_TYPE << 16) | (1u << 14) | (0x802u << 2))
+#define OL_IOCTL_OPEN_DIAGNOSTICS ((OL_DEVICE_TYPE << 16) | (1u << 14) | (0x803u << 2))
 #define OL_NATIVE_INTERFACE_GUID {0x8cbef89d,0x00a0,0x4694,{0xa3,0x2e,0x22,0x0c,0xb9,0x6c,0x01,0x91}}
 #define OL_FLAG_TRANSPORT_ONLY 1u
 #define OL_FLAG_ENCRYPTION_REQUIRED 2u
@@ -37,6 +38,16 @@ typedef struct {
     ol_u32 in_flight, max_in_flight, connections, retained_connections;
     ol_u64 bytes_sent, bytes_received;
 } ol_native_status;
+/* Latest lower OPEN completion for this device, read as one snapshot.
+ * sequence starts at zero. Only an actual completion advances it.
+ * negative_response is zero unless REQUEST_NOT_ACCEPTED supplied a
+ * documented L2CAP negative result (2, 3, or 4). */
+#define OL_OPEN_DIAGNOSTICS_ABI 1u
+typedef struct {
+    ol_u32 size, version;
+    ol_u64 completion_sequence;
+    ol_u32 lower_ntstatus, negative_response;
+} ol_native_open_diagnostics;
 #define OL_DIAGNOSTICS_ABI 1u
 #define OL_DIAG_REMOVED 1u
 enum ol_diag_event {

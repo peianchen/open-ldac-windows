@@ -12,7 +12,18 @@ enum { WL_WIN_TIMEOUT_NONE=0, WL_WIN_TIMEOUT_PACING=1,
 /* Bounded owner-thread aggregates for this adapter's complete lifetime, across
  * reconnect attempts and close/open cycles. No per-packet log or allocation.
  * Durations are QPC observations, not RF latency or receiver playout timing. */
+/* Wall-clock intervals at the most recent rejected packet. A control pause,
+ * stream close, or incomplete write observation breaks previous-packet linkage. */
 typedef struct {
+    unsigned sample_rate;
+    int after_timer_wake, previous_packet_valid;
+    uint64_t lateness_us, first_check_to_miss_us;
+    uint64_t previous_offset, previous_lateness_us;
+    uint64_t release_to_write_us, write_us, completion_to_first_check_us;
+} wl_win_pacing_miss;
+
+typedef struct {
+    wl_win_pacing_miss last_miss;
     uint64_t peak_pacing_lateness_us, pacing_deadline_misses, last_pacing_miss_offset;
     uint64_t io_wait_timeouts, io_completion_timeout_errors;
     uint64_t media_write_calls, media_write_timing_samples, max_media_write_us;

@@ -7,6 +7,7 @@
 C_ASSERT(sizeof(ol_native_request) == 8);
 C_ASSERT(sizeof(ol_native_status) == 64);
 C_ASSERT(sizeof(ol_native_diagnostics) == 128);
+C_ASSERT(sizeof(ol_native_open_diagnostics) == 24);
 
 VOID OlRecordEvent(PBTHECHOSAMPLE_CLIENT_CONTEXT Device, enum ol_diag_event Event)
 {
@@ -97,6 +98,22 @@ VOID OlEvtDeviceIoControl(WDFQUEUE Queue, WDFREQUEST Request, size_t OutputLengt
         return;
     }
     file = GetFileContext(object);
+    if (IoControlCode == OL_IOCTL_OPEN_DIAGNOSTICS) {
+        ol_native_open_diagnostics *snapshot;
+        KIRQL oldIrql;
+        if (OutputLength < sizeof(*snapshot)) {
+            WdfRequestComplete(Request, STATUS_BUFFER_TOO_SMALL); return;
+        }
+        status = WdfRequestRetrieveOutputBuffer(Request, sizeof(*snapshot), (PVOID *)&snapshot, NULL);
+        if (!NT_SUCCESS(status)) { WdfRequestComplete(Request, status); return; }
+        KeAcquireSpinLock(&dev->OpenDiagnosticsLock, &oldIrql);
+        *snapshot = dev->LastOpenCompletion;
+        KeReleaseSpinLock(&dev->OpenDiagnosticsLock, oldIrql);
+        snapshot->size = sizeof(*snapshot);
+        snapshot->version = OL_OPEN_DIAGNOSTICS_ABI;
+        WdfRequestCompleteWithInformation(Request, STATUS_SUCCESS, sizeof(*snapshot));
+        return;
+    }
     if (IoControlCode == OL_IOCTL_DIAGNOSTICS) {
         ol_native_diagnostics *diagnostics;
         ULONG event;

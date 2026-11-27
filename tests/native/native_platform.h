@@ -25,6 +25,10 @@
 #define RtlZeroMemory(p,n) memset((p),0,(n))
 typedef int32_t NTSTATUS, LONG;
 typedef int64_t LONG64;
+typedef unsigned KSPIN_LOCK, KIRQL;
+#define KeInitializeSpinLock(lock) (*(lock) = 0)
+#define KeAcquireSpinLock(lock, saved) do { NT_ASSERT(*(lock) == 0); *(lock) = 1; *(saved) = 0; } while(0)
+#define KeReleaseSpinLock(lock, saved) do { (void)(saved); NT_ASSERT(*(lock) == 1); *(lock) = 0; } while(0)
 typedef uint32_t ULONG;
 typedef uint16_t USHORT;
 typedef uint64_t BTH_ADDR;
@@ -50,6 +54,10 @@ typedef uintptr_t L2CAP_CHANNEL_HANDLE;
 #define STATUS_INVALID_BUFFER_SIZE ((NTSTATUS)-12)
 #define STATUS_CONNECTION_DISCONNECTED ((NTSTATUS)-13)
 #define STATUS_DEVICE_NOT_CONNECTED ((NTSTATUS)-14)
+#define STATUS_REQUEST_NOT_ACCEPTED ((NTSTATUS)0xC00000D0u)
+#define CONNECT_RSP_RESULT_PSM_NEG 2
+#define CONNECT_RSP_RESULT_SECURITY_BLOCK 3
+#define CONNECT_RSP_RESULT_NO_RESOURCES 4
 #define NT_SUCCESS(x) ((x)>=0)
 typedef struct { struct { NTSTATUS Status; size_t Information; } IoStatus; } WDF_REQUEST_COMPLETION_PARAMS;
 typedef WDF_REQUEST_COMPLETION_PARAMS *PWDF_REQUEST_COMPLETION_PARAMS;
@@ -76,7 +84,9 @@ typedef struct { USHORT Min,Max,Preferred; } MOCK_MTU;
 typedef struct { ULONG Flags; MOCK_MTU Mtu; } MOCK_CONFIG;
 typedef struct { struct { USHORT Mtu; } Params; } MOCK_RESULTS;
 struct _BRB_L2CA_OPEN_CHANNEL {
-    BRB_HEADER Hdr; BTH_ADDR BtAddress; USHORT Psm; ULONG ChannelFlags;
+    BRB_HEADER Hdr; BTH_ADDR BtAddress;
+    union { USHORT Response; USHORT Psm; };
+    ULONG ChannelFlags;
     MOCK_CONFIG ConfigOut,ConfigIn; unsigned IncomingQueueDepth,CallbackFlags;
     PFNBTHPORT_INDICATION_CALLBACK Callback; void *CallbackContext,*ReferenceObject;
     MOCK_RESULTS OutResults,InResults; L2CAP_CHANNEL_HANDLE ChannelHandle;

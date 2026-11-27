@@ -238,6 +238,49 @@ static int attach_media_alias(pipe_fixture *p) {
     p->io->out_mtu[WL_MEDIA]=p->io->in_mtu[WL_MEDIA]=OL_MAX_PACKET;
     return 0;
 }
+/* First nail down the boundaries with a synthetic QPC timeline, then
+ * exercise timestamp capture and epoch invalidation through real pipe I/O. */
+static int pacing_miss_packet_tests(void) {
+    pipe_fixture p;
+    wl_win_native_io sample = {0};
+    wl_win_pacing_miss miss;
+    uint8_t byte = 1;
+    sample.frequency.QuadPart = 1000000;
+    sample.clock_rate = 48000;
+    sample.previous_target = 1000;
+    sample.previous_release = 1100;
+    sample.previous_write_start = 1200;
+    sample.last_media_completion.QuadPart = 3000;
+    sample.previous_write_valid = 1;
+    sample.last_offset = 256;
+    record_pacing_miss(&sample, 6100, 5000, 50000, 1);
+    miss = sample.timing.last_miss;
+    CHECK(miss.sample_rate == 48000 && miss.after_timer_wake && miss.previous_packet_valid);
+    CHECK(miss.lateness_us == 43900 && miss.first_check_to_miss_us == 45000);
+    CHECK(miss.previous_offset == 256 && miss.previous_lateness_us == 100);
+    CHECK(miss.release_to_write_us == 100 && miss.write_us == 1800);
+    CHECK(miss.completion_to_first_check_us == 2000);
+
+    CHECK(make_pipe(&p) == 0 && attach_media_alias(&p) == 0);
+    CHECK(native_wait_samples(p.io, 0, 48000) == 0);
+    CHECK(native_send(p.io, WL_MEDIA, &byte, 1, 1000) == 0);
+    Sleep(100); /* Delay after a successful write, before the next packet. */
+    CHECK(native_wait_samples(p.io, 256, 48000) < 0 && p.io->last_error == ERROR_TIMEOUT);
+    miss = p.io->timing.last_miss;
+    CHECK(miss.sample_rate == 48000 && !miss.after_timer_wake && miss.previous_packet_valid);
+    CHECK(miss.lateness_us >= 40000 && miss.first_check_to_miss_us == 0);
+    CHECK(miss.previous_offset == 0 && miss.completion_to_first_check_us >= 40000);
+    CHECK(p.io->timing.last_pacing_miss_offset == 256);
+
+    CHECK(native_pause_clock(p.io, 1) == 0 && native_pause_clock(p.io, 0) == 0);
+    CHECK(native_wait_samples(p.io, 256, 48000) < 0 && p.io->last_error == ERROR_TIMEOUT);
+    CHECK(!p.io->timing.last_miss.previous_packet_valid && p.io->timing.last_miss.write_us == 0);
+    native_close(p.io, WL_MEDIA);
+    CHECK(p.io->timing.last_miss.lateness_us >= 40000 && !p.io->previous_write_valid);
+    close_pipe(&p);
+    return 0;
+}
+
 static int terminal_drain_tests(void) {
     pipe_fixture p;LONGLONG target;LARGE_INTEGER ended;HANDLE thread;
     delayed_reader reader={0};uint8_t packet[OL_MAX_PACKET]={0};wl_playback_io bound;
@@ -586,7 +629,7 @@ static int timing_diagnostic_tests(void) {
     close_pipe(&p);return 0;
 }
 int main(void) {
-    if(high_resolution_timer_tests() || timing_diagnostic_tests() || retryable_error_tests() || pending_and_short_tests() || cancel_timeout_race_tests() || monitor_handoff_tests() || reported_count_bounds_tests() ||
+    if(pacing_miss_packet_tests() || high_resolution_timer_tests() || timing_diagnostic_tests() || retryable_error_tests() || pending_and_short_tests() || cancel_timeout_race_tests() || monitor_handoff_tests() || reported_count_bounds_tests() ||
        peer_failure_tests() || timer_and_validation_tests() || terminal_drain_tests() ||
        control_readiness_pause_tests() || interrupted_initial_wait_resume_success_test() ||
        control_during_write_and_finish_tests())return 1;

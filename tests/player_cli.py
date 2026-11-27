@@ -108,6 +108,8 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
         assert info['timing']['pacing_deadline_misses'] == info['timing']['io_wait_timeouts'] == 0
         assert info['timing']['last_timeout_source'] == 'none'
         assert not info['timing']['high_resolution_timer'] and not info['timing']['timer_fallback_used']
+        assert info['timing']['last_miss']['sample_rate'] == 0
+        assert not info['timing']['last_miss']['previous_packet_valid']
         assert info['pending_control_requested_kbps'] == 0
         assert 'latest_control_requested_kbps' not in info
         assert info['mmcss']['task'] == 'Audio' and not info['mmcss']['priority_override']

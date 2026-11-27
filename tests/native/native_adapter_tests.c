@@ -176,6 +176,7 @@ static fixture setup(void) {
     f.target=typed_object(0);f.file=typed_object(sizeof(BTHECHOSAMPLE_CLIENT_FILE_CONTEXT));f.queue=typed_object(0);
     f.file->device=f.device;f.queue->device=f.device;
     d=GetClientDeviceContext(f.device);d->Header.Device=f.device;d->Header.IoTarget=f.target;d->Header.ProfileDrvInterface.BthReuseBrb=reuse_brb;
+    KeInitializeSpinLock(&d->OpenDiagnosticsLock);
     WDF_OBJECT_ATTRIBUTES_INIT(&a);a.ParentObject=f.file;
     CHECK(NT_SUCCESS(WdfSpinLockCreate(&a,&GetFileContext(f.file)->Lock)));
     return f;
@@ -399,6 +400,89 @@ static void diagnostics(void) {
     CHECK(!open_sends && !close_sends && !data_sends);WdfObjectDereference(r);
     OlFileDetach(f.file);finish(f);
 }
+static ol_native_open_diagnostics read_open_diagnostics(fixture f, size_t capacity)
+{
+    ol_native_request input = {sizeof(input), OL_NATIVE_ABI};
+    ol_native_open_diagnostics output = {0};
+    WDFREQUEST r = request(f);
+    WDF_OBJECT_ATTRIBUTES attributes;
+    WDFMEMORY memory;
+    WDF_OBJECT_ATTRIBUTES_INIT(&attributes);
+    attributes.ParentObject = r;
+    memcpy(&output, &input, sizeof(input));
+    CHECK(NT_SUCCESS(WdfMemoryCreatePreallocated(&attributes, &output, sizeof(output), &memory)));
+    r->memory = memory;
+    OlEvtDeviceIoControl(f.queue, r, capacity, sizeof(input), OL_IOCTL_OPEN_DIAGNOSTICS);
+    CHECK(r->completed);
+    if (capacity < sizeof(output)) {
+        CHECK(r->status == STATUS_BUFFER_TOO_SMALL && r->information == 0);
+    } else {
+        CHECK(r->status == STATUS_SUCCESS && r->information == 24);
+        CHECK(output.size == sizeof(output) && output.version == OL_OPEN_DIAGNOSTICS_ABI);
+    }
+    WdfObjectDereference(r);
+    return output;
+}
+
+static void open_completion_diagnostics(void)
+{
+    /* On outbound OPEN, an untouched Response aliases the original Psm. */
+    static const struct { NTSTATUS status; int response; unsigned expected; } cases[] = {
+        {STATUS_REQUEST_NOT_ACCEPTED, 2, 2}, {STATUS_REQUEST_NOT_ACCEPTED, 3, 3},
+        {STATUS_REQUEST_NOT_ACCEPTED, 4, 4}, {STATUS_REQUEST_NOT_ACCEPTED, -1, 0},
+        {STATUS_REQUEST_NOT_ACCEPTED, 0, 0}, {STATUS_REQUEST_NOT_ACCEPTED, 1, 0},
+        {STATUS_REQUEST_NOT_ACCEPTED, 99, 0}, {STATUS_CANCELLED, 4, 0},
+        {STATUS_SUCCESS, 4, 0}
+    };
+    fixture f = setup();
+    ol_native_open_diagnostics d;
+    unsigned i;
+    d = read_open_diagnostics(f, sizeof(d));
+    CHECK(d.completion_sequence == 0 && d.lower_ntstatus == 0 && d.negative_response == 0);
+    (void)read_open_diagnostics(f, sizeof(d) - 1);
+    CHECK(open_sends == 0);
+
+    for (i = 0; i < sizeof(cases)/sizeof(cases[0]); ++i) {
+        WDFREQUEST r = connect(f);
+        struct _BRB_L2CA_OPEN_CHANNEL *brb = &GetOlRequestContext(r)->Brb.open;
+        CHECK(brb->Psm == 0x19 && brb->Response == 0x19);
+        if (cases[i].response >= 0) brb->Response = (USHORT)cases[i].response;
+        /* A later local cancellation cannot replace lower success in diagnostics. */
+        if (cases[i].status == STATUS_SUCCESS) r->canceled = 1;
+        complete(r, cases[i].status);
+        CHECK(r->completed && r->information == 0);
+        CHECK(r->status == (r->canceled ? STATUS_CANCELLED : cases[i].status));
+        WdfObjectDereference(r);
+        d = read_open_diagnostics(f, sizeof(d));
+        CHECK(d.completion_sequence == i + 1 && d.lower_ntstatus == (ol_u32)cases[i].status);
+        CHECK(d.negative_response == cases[i].expected);
+        OlFileDetach(f.file);
+        if (last_close && last_close->sent) complete(last_close, STATUS_SUCCESS);
+        release_provider();
+        /* Reuse the device, open a fresh file as a real worker would. */
+        WdfObjectDelete(f.file);
+        f.file = typed_object(sizeof(BTHECHOSAMPLE_CLIENT_FILE_CONTEXT));
+        f.file->device = f.device;
+        {
+            WDF_OBJECT_ATTRIBUTES attrs;
+            WDF_OBJECT_ATTRIBUTES_INIT(&attrs); attrs.ParentObject = f.file;
+            CHECK(NT_SUCCESS(WdfSpinLockCreate(&attrs, &GetFileContext(f.file)->Lock)));
+        }
+    }
+    {
+        WDFREQUEST r;
+        ol_u64 expected_sequence = d.completion_sequence;
+        fail_send = 1;
+        r = connect(f);
+        CHECK(r->completed && r->status == STATUS_UNSUCCESSFUL);
+        WdfObjectDereference(r);
+        d = read_open_diagnostics(f, sizeof(d));
+        CHECK(d.completion_sequence == expected_sequence && d.lower_ntstatus == (ol_u32)STATUS_SUCCESS);
+        OlFileDetach(f.file);
+    }
+    finish(f);
+}
+
 static void retained_capacity(void) {
     fixture f=setup();PVOID contexts[OL_MAX_CHANNELS];
     PFNBTHPORT_INDICATION_CALLBACK callback=NULL;unsigned i;
@@ -441,6 +525,7 @@ static void transfer_capacity(void) {
 }
 int main(void) {
     connect_information();
+    open_completion_diagnostics();
     removal_regression();close_faults();allocation_faults();open_races();data_races();disconnect_reasons();diagnostics();
     retained_capacity();transfer_capacity();
     printf("PASS: %u actual-adapter host checks; NOT kernel/WDF/Verifier acceptance.\n",checks);

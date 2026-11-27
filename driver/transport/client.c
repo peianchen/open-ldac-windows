@@ -66,6 +66,29 @@ VOID BthEchoCliIndicationCallback(PVOID Context, INDICATION_CODE Indication,
     if (releaseDevice) ObDereferenceObject(device);
 }
 
+static VOID OlRecordOpenCompletion(PBTHECHOSAMPLE_CLIENT_CONTEXT Device, NTSTATUS Status,
+                                   struct _BRB_L2CA_OPEN_CHANNEL *Brb)
+{
+    KIRQL oldIrql;
+    ol_u32 response = 0;
+    /* Response aliases the input Psm. Only BthPort's documented rejection
+     * status and negative outputs constitute a remote reason. */
+    if (Status == STATUS_REQUEST_NOT_ACCEPTED) {
+        switch (Brb->Response) {
+        case CONNECT_RSP_RESULT_PSM_NEG:
+        case CONNECT_RSP_RESULT_SECURITY_BLOCK:
+        case CONNECT_RSP_RESULT_NO_RESOURCES:
+            response = Brb->Response;
+            break;
+        }
+    }
+    KeAcquireSpinLock(&Device->OpenDiagnosticsLock, &oldIrql);
+    ++Device->LastOpenCompletion.completion_sequence;
+    Device->LastOpenCompletion.lower_ntstatus = (ol_u32)Status;
+    Device->LastOpenCompletion.negative_response = response;
+    KeReleaseSpinLock(&Device->OpenDiagnosticsLock, oldIrql);
+}
+
 EVT_WDF_REQUEST_COMPLETION_ROUTINE OlOpenComplete;
 _Use_decl_annotations_
 VOID OlOpenComplete(WDFREQUEST Request, WDFIOTARGET Target,
@@ -73,12 +96,14 @@ VOID OlOpenComplete(WDFREQUEST Request, WDFIOTARGET Target,
 {
     struct _BRB_L2CA_OPEN_CHANNEL *brb = (struct _BRB_L2CA_OPEN_CHANNEL *)Context;
     PBTHECHO_CONNECTION c = (PBTHECHO_CONNECTION)brb->Hdr.ClientContext[0];
+    PBTHECHOSAMPLE_CLIENT_CONTEXT dev = GetClientDeviceContext(c->DevCtxHdr->Device);
     NTSTATUS status = Params->IoStatus.Status;
     int mustClose;
     UNREFERENCED_PARAMETER(Target);
     OlConnectionEnter(c); /* Opening lease protects entry even after file cleanup. */
-    OlRecordEvent(GetClientDeviceContext(c->DevCtxHdr->Device), OL_EVENT_OPEN_COMPLETE);
-    if (!NT_SUCCESS(status)) OlRecordEvent(GetClientDeviceContext(c->DevCtxHdr->Device), OL_EVENT_OPEN_FAILURE);
+    OlRecordOpenCompletion(dev, status, brb);
+    OlRecordEvent(dev, OL_EVENT_OPEN_COMPLETE);
+    if (!NT_SUCCESS(status)) OlRecordEvent(dev, OL_EVENT_OPEN_FAILURE);
     WdfSpinLockAcquire(c->ConnectionLock);
     if (NT_SUCCESS(status)) {
         c->OutMTU = brb->OutResults.Params.Mtu;

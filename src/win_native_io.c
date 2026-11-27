@@ -35,6 +35,10 @@ struct wl_win_native_io {
     unsigned clock_rate;
     volatile LONG *requested;
     DWORD last_error;
+    /* Raw timestamps from the preceding packet in this clock epoch. Reuse the
+     * QPC calls already required by the wait/write path. Convert only on miss. */
+    LONGLONG previous_target, previous_release, previous_write_start;
+    int previous_release_valid, previous_write_valid;
     wl_win_native_timing timing;
 };
 static const GUID native_interface = OL_NATIVE_INTERFACE_GUID;
@@ -77,6 +81,26 @@ static void timing_pacing_observation(wl_win_native_timing *timing,uint64_t late
         if(late_us>timing->peak_timer_wake_lateness_us)timing->peak_timer_wake_lateness_us=late_us;
     } else if(late_us>timing->peak_before_wait_lateness_us)timing->peak_before_wait_lateness_us=late_us;
 }
+static void record_pacing_miss(wl_win_native_io *io, LONGLONG target,
+                               LONGLONG first_check, LONGLONG now, int timer_woke) {
+    wl_win_pacing_miss *miss = &io->timing.last_miss;
+    LONGLONG frequency = io->frequency.QuadPart;
+    LONGLONG completed = io->last_media_completion.QuadPart;
+    memset(miss, 0, sizeof(*miss));
+    miss->sample_rate = io->clock_rate;
+    miss->after_timer_wake = timer_woke;
+    miss->lateness_us = timing_microseconds(now - target, frequency);
+    miss->first_check_to_miss_us = timing_microseconds(now - first_check, frequency);
+    if (!io->previous_write_valid || first_check < completed) return;
+
+    miss->previous_packet_valid = 1;
+    miss->previous_offset = io->last_offset;
+    miss->previous_lateness_us = timing_microseconds(io->previous_release - io->previous_target, frequency);
+    miss->release_to_write_us = timing_microseconds(io->previous_write_start - io->previous_release, frequency);
+    miss->write_us = timing_microseconds(completed - io->previous_write_start, frequency);
+    miss->completion_to_first_check_us = timing_microseconds(first_check - completed, frequency);
+}
+
 static DWORD slot_finish(HANDLE file,native_slot *slot,int wait) {
     if(slot->completed)return slot->error;
     if(!GetOverlappedResult(file,&slot->ov,&slot->bytes,wait?TRUE:FALSE)) {
@@ -230,6 +254,8 @@ static int native_pause_clock(void *context,int paused) {
     if((error=stopped_error(io))!=0)return result(io,error);
     if(paused==io->clock_paused)return result(io,ERROR_SUCCESS);
     if(!QueryPerformanceCounter(&now))return result(io,ERROR_GEN_FAILURE);
+    io->previous_write_valid=0;
+    io->previous_release_valid=0;
     if(paused) {io->pause_started=now;io->clock_paused=1;return result(io,ERROR_SUCCESS);}
     if(now.QuadPart<io->pause_started.QuadPart)return result(io,ERROR_INVALID_DATA);
     elapsed=now.QuadPart-io->pause_started.QuadPart;
@@ -297,6 +323,13 @@ static int native_send(void *context,unsigned channel,const uint8_t *packet,size
         } else have_end=QueryPerformanceCounter(&ended)!=0;
         /* Includes OS wait and any cancellation drain, not just radio service.
          * The successful completion QPC was already required by sender drain. */
+        io->previous_write_valid = 0;
+        if (!error && have_start && have_end && io->previous_release_valid &&
+            started.QuadPart >= io->previous_release && ended.QuadPart >= started.QuadPart) {
+            io->previous_write_start = started.QuadPart;
+            io->previous_write_valid = 1;
+        }
+        io->previous_release_valid = 0;
         if(have_start && have_end && started.QuadPart>=0 && ended.QuadPart>=started.QuadPart) {
             uint64_t elapsed=timing_microseconds(ended.QuadPart-started.QuadPart,io->frequency.QuadPart);
             timing_increment(&io->timing.media_write_timing_samples);
@@ -337,6 +370,7 @@ static DWORD clock_target(wl_win_native_io *io,uint64_t offset,unsigned rate,LON
 }
 static int native_wait_samples(void *context,uint64_t offset,unsigned rate) {
     wl_win_native_io *io=(wl_win_native_io *)context;LARGE_INTEGER now,due;LONGLONG target;DWORD error,wait;int control,timer_woke=0;
+    LONGLONG first_check=0;
     HANDLE events[3];
     if(!io || (rate!=44100 && rate!=48000 && rate!=88200 && rate!=96000))return io?result(io,ERROR_INVALID_PARAMETER):-1;
     if((error=stopped_error(io))!=0)return result(io,error);
@@ -355,6 +389,7 @@ static int native_wait_samples(void *context,uint64_t offset,unsigned rate) {
         long double remaining;
         control=native_poll_control(io,0);if(control)return control;
         if(!QueryPerformanceCounter(&now))return result(io,ERROR_GEN_FAILURE);
+        if(!timer_woke)first_check=now.QuadPart;
         /* Reuse this deadline QPC. A wake observation includes the intervening
          * stop/control poll and scheduling delay; it is not a kernel timer stamp. */
         timing_pacing_observation(&io->timing,now.QuadPart>=target?
@@ -365,10 +400,15 @@ static int native_wait_samples(void *context,uint64_t offset,unsigned rate) {
                 timing_increment(&io->timing.pacing_deadline_misses);
                 timing_increment(timer_woke?&io->timing.pacing_misses_after_timer_wake:
                     &io->timing.pacing_misses_before_timer_wait);
+                record_pacing_miss(io, target, first_check, now.QuadPart, timer_woke);
                 io->timing.last_pacing_miss_offset=offset;
                 io->timing.last_timeout_source=WL_WIN_TIMEOUT_PACING;
                 return result(io,ERROR_TIMEOUT);
             }
+            io->previous_target = target;
+            io->previous_release = now.QuadPart;
+            io->previous_release_valid = 1;
+            io->previous_write_valid = 0;
             io->last_offset=offset;io->wait_pending=0;return result(io,ERROR_SUCCESS);
         }
         remaining=(long double)(target-now.QuadPart)*10000000.0L/(long double)io->frequency.QuadPart;
@@ -468,7 +508,10 @@ static void native_close(void *context,unsigned channel) {
         slot_cancel_drain(io->handles[channel],&io->operations[channel]);
         CloseHandle(io->handles[channel]);io->handles[channel]=INVALID_HANDLE_VALUE;
     }
-    if(channel==WL_MEDIA){(void)CancelWaitableTimer(io->timer);io->clock_started=0;io->last_offset=0;io->media_written=0;io->media_finished=0;io->wait_pending=0;io->clock_paused=0;}
+    if(channel==WL_MEDIA) {
+        io->previous_write_valid = 0;
+        io->previous_release_valid = 0;
+        (void)CancelWaitableTimer(io->timer);io->clock_started=0;io->last_offset=0;io->media_written=0;io->media_finished=0;io->wait_pending=0;io->clock_paused=0;}
     io->out_mtu[channel]=io->in_mtu[channel]=0;
 }
 wl_win_native_io *wl_win_native_create(unsigned index,const wchar_t *path,HANDLE stop,volatile LONG *requested) {

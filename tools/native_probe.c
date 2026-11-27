@@ -98,8 +98,9 @@ int main(int argc, char **argv)
     int list = argc == 1 || (argc == 2 && !strcmp(argv[1], "--list"));
     int status = argc >= 2 && !strcmp(argv[1], "--status");
     int diagnostics = argc >= 2 && !strcmp(argv[1], "--diagnostics");
-    if ((!list && !status && !discover && !diagnostics) || argc > 3) {
-        fprintf(stderr, "Usage: wldac_probe [--list | --status [index] | --diagnostics [index] | --discover [index]]\n"
+    int open_diagnostics = argc >= 2 && !strcmp(argv[1], "--open-diagnostics");
+    if ((!list && !status && !discover && !diagnostics && !open_diagnostics) || argc > 3) {
+        fprintf(stderr, "Usage: wldac_probe [--list | --status [index] | --diagnostics [index] | --open-diagnostics [index] | --discover [index]]\n"
                         "List/status do not open a Bluetooth channel. Discover explicitly connects and sends AVDTP.\n");
         return 2;
     }
@@ -127,6 +128,29 @@ int main(int argc, char **argv)
     if (handle == INVALID_HANDLE_VALUE) {
         fprintf(stderr, "Cannot open transport (Windows error %lu). Admin access is required.\n", GetLastError());
         return 1;
+    }
+    if (open_diagnostics) {
+        ol_native_open_diagnostics snapshot;
+        error = perform(handle, OP_IOCTL, OL_IOCTL_OPEN_DIAGNOSTICS, &request, sizeof(request),
+                        &snapshot, sizeof(snapshot), &bytes, 5000);
+        CloseHandle(handle);
+        if (error) {
+            fprintf(stderr, "OPEN diagnostics query failed (Windows error %lu).\n", error);
+            return 1;
+        }
+        if (bytes != sizeof(snapshot) || snapshot.size != sizeof(snapshot) ||
+            snapshot.version != OL_OPEN_DIAGNOSTICS_ABI) {
+            fprintf(stderr, "OPEN diagnostics ABI mismatch.\n"); return 1;
+        }
+        printf("{\"open_diagnostics_abi\":%u,\"completion_sequence\":%llu,\"lower_ntstatus\":",
+               snapshot.version, (unsigned long long)snapshot.completion_sequence);
+        if (snapshot.completion_sequence) printf("%u", snapshot.lower_ntstatus);
+        else fputs("null", stdout);
+        fputs(",\"negative_response\":", stdout);
+        if (snapshot.negative_response) printf("%u", snapshot.negative_response);
+        else fputs("null", stdout);
+        puts(",\"bluetooth_channel_opened_by_this_command\":false}");
+        return 0;
     }
     if (diagnostics) {
         ol_native_diagnostics snapshot;

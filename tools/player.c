@@ -337,7 +337,12 @@ static int native_report_json(char *json, size_t capacity) {
         "\"high_resolution_timer\":%s,\"timer_fallback_used\":%s,\"high_resolution_timer_error\":%lu,"
         "\"pacing_timer_wake_samples\":%llu,\"peak_timer_wake_lateness_us\":%llu,"
         "\"peak_before_wait_lateness_us\":%llu,\"pacing_misses_after_timer_wake\":%llu,"
-        "\"pacing_misses_before_timer_wait\":%llu},"
+        "\"pacing_misses_before_timer_wait\":%llu,"
+        "\"last_miss\":{\"sample_rate\":%u,\"after_timer_wake\":%s,"
+        "\"lateness_us\":%llu,\"first_check_to_miss_us\":%llu,"
+        "\"previous_packet_valid\":%s,\"previous_offset\":%llu,"
+        "\"previous_lateness_us\":%llu,\"release_to_write_us\":%llu,"
+        "\"write_us\":%llu,\"completion_to_first_check_us\":%llu}},"
         "\"mmcss\":{\"task\":\"Audio\",\"scope\":\"playback_owner_thread\","
         "\"priority_override\":false,\"registration_attempted\":%s,\"registered\":%s,"
         "\"registration_error\":%lu,\"revert_attempted\":%s,\"reverted\":%s,"
@@ -374,6 +379,16 @@ static int native_report_json(char *json, size_t capacity) {
         (unsigned long long)app.timing.peak_before_wait_lateness_us,
         (unsigned long long)app.timing.pacing_misses_after_timer_wake,
         (unsigned long long)app.timing.pacing_misses_before_timer_wait,
+        app.timing.last_miss.sample_rate,
+        app.timing.last_miss.after_timer_wake ? "true" : "false",
+        (unsigned long long)app.timing.last_miss.lateness_us,
+        (unsigned long long)app.timing.last_miss.first_check_to_miss_us,
+        app.timing.last_miss.previous_packet_valid ? "true" : "false",
+        (unsigned long long)app.timing.last_miss.previous_offset,
+        (unsigned long long)app.timing.last_miss.previous_lateness_us,
+        (unsigned long long)app.timing.last_miss.release_to_write_us,
+        (unsigned long long)app.timing.last_miss.write_us,
+        (unsigned long long)app.timing.last_miss.completion_to_first_check_us,
         app.mmcss_attempted ? "true" : "false", app.mmcss_registered ? "true" : "false",
         (unsigned long)app.mmcss_registration_error, app.mmcss_revert_attempted ? "true" : "false",
         app.mmcss_reverted ? "true" : "false", (unsigned long)app.mmcss_revert_error);

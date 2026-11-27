@@ -17,6 +17,7 @@ jobs:
       - run: cmake --build build --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
       - run: python tests/kernel/audit_low_resource.py
+      - run: python tests/open_evidence.py
       - if: runner.os == 'Windows'
         run: python tests/integration.py build/Release/wldac_cli.exe
       - if: runner.os == 'Windows'

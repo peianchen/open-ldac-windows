@@ -484,6 +484,7 @@ static NTSTATUS CreateControl(WDFDRIVER Driver, BOOLEAN Main)
     if (Main) {
         PBTHECHOSAMPLE_CLIENT_CONTEXT dev = GetClientDeviceContext(device);
         WDF_IO_TARGET_OPEN_PARAMS open;
+        KeInitializeSpinLock(&dev->OpenDiagnosticsLock);
         dev->Header.Device = device;
         dev->Header.ProfileDrvInterface.BthReuseBrb = LabReuseBrb;
         WDF_OBJECT_ATTRIBUTES_INIT(&attrs); attrs.ParentObject = device;

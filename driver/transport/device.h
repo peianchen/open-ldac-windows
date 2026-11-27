@@ -43,6 +43,8 @@ typedef struct _BTHECHOSAMPLE_CLIENT_CONTEXT
     volatile LONG RetainedConnections;
     volatile LONG Removed;
     volatile LONG64 Events[OL_EVENT_COUNT];
+    KSPIN_LOCK OpenDiagnosticsLock;
+    ol_native_open_diagnostics LastOpenCompletion;
     volatile LONG InFlight;
     volatile LONG64 BytesSent;
     volatile LONG64 BytesReceived; 
@@ -93,6 +95,7 @@ BthEchoCliContextInit(
     WDFDEVICE Device
     )
 {
+    KeInitializeSpinLock(&context->OpenDiagnosticsLock);
     return BthEchoSharedDeviceContextHeaderInit(&context->Header, Device);
 }
 
