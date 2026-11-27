@@ -49,19 +49,26 @@ def summarize(directory):
     for report in (before, after):
         if report["open_diagnostics_abi"] != 1:
             raise ValueError("unsupported OPEN diagnostics ABI")
-    difference = (unsigned(after, "completion_sequence", 2**64 - 1)
-                  - unsigned(before, "completion_sequence", 2**64 - 1))
-    if difference < 0:
+    sequences = [unsigned(report, "completion_sequence", 2**64 - 1)
+                 for report in (before, after)]
+    if sequences[1] < sequences[0]:
         raise ValueError("OPEN sequence decreased; start a new observation window")
-    if difference != 1 or any(changes[field] != 1 for field in fields):
+    # A settled device increments both values once per lower OPEN completion.
+    # Equal deltas alone can match snapshots copied from a different window.
+    aligned = all(sequence == report["events"]["open_completions"]
+                  for sequence, report in zip(sequences, snapshots))
+    if not aligned or any(changes[field] != 1 for field in fields):
         result["attribution"] = "no_unique_failed_open"
         return result
     status = unsigned(after, "lower_ntstatus", 2**32 - 1)
+    if status < 0x80000000:  # NT_SUCCESS when interpreted as a signed NTSTATUS.
+        raise ValueError("successful lower status conflicts with failed OPEN")
     result["lower_ntstatus"] = f"0x{status:08X}"
     if after["negative_response"] is not None:
-        if status != 0xC00000D0:
-            raise ValueError("unexpected response for lower completion status")
-        result["negative_response"] = unsigned(after, "negative_response", 0xffff)
+        response = unsigned(after, "negative_response", 0xffff)
+        if status != 0xC00000D0 or response not in (2, 3, 4):
+            raise ValueError("unexpected L2CAP rejection response for lower status")
+        result["negative_response"] = response
     result["attribution"] = "single_failed_open_in_window"
     return result
 

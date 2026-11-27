@@ -40,10 +40,42 @@ class OpenEvidence(unittest.TestCase):
 
     def test_observed_remote_rejection(self):
         self.detail("before", 2, 0)
-        self.detail("final", 3, 0xC00000D0, 3)
+        for reason in (2, 3, 4, None):
+            with self.subTest(reason=reason):
+                self.detail("final", 3, 0xC00000D0, reason)
+                result = summarize(self.case)
+                self.assertEqual(result["attribution"], "single_failed_open_in_window")
+                self.assertEqual(result["lower_ntstatus"], "0xC00000D0")
+                self.assertEqual(result["negative_response"], reason)
+
+    def test_shifted_detail_window_with_matching_deltas(self):
+        self.detail("before", 12, 0)
+        self.detail("final", 13, 0xC00000D0, 2)
         result = summarize(self.case)
-        self.assertEqual(result["lower_ntstatus"], "0xC00000D0")
-        self.assertEqual(result["negative_response"], 3)
+        self.assertEqual(result["attribution"], "no_unique_failed_open")
+        self.assertIsNone(result["lower_ntstatus"])
+        self.assertIsNone(result["negative_response"])
+
+    def test_failed_open_requires_unsuccessful_lower_status(self):
+        self.detail("before", 2, 0)
+        for status in (0, 0x40000001):
+            with self.subTest(status=status):
+                self.detail("final", 3, status)
+                with self.assertRaises(ValueError):
+                    summarize(self.case)
+        self.detail("final", 3, 0xC0000120)
+        result = summarize(self.case)
+        self.assertEqual(result["lower_ntstatus"], "0xC0000120")
+        self.assertIsNone(result["negative_response"])
+
+    def test_response_requires_known_rejection_status_and_reason(self):
+        self.detail("before", 2, 0)
+        for status, reason in ((0xC0000120, 2), (0xC00000D0, 0),
+                               (0xC00000D0, 1), (0xC00000D0, 25)):
+            with self.subTest(status=status, reason=reason):
+                self.detail("final", 3, status, reason)
+                with self.assertRaises(ValueError):
+                    summarize(self.case)
 
     def test_stale_and_concurrent_records_are_not_attributed(self):
         self.detail("before", 2, 0)
